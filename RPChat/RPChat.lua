@@ -1427,11 +1427,13 @@ for _, name in ipairs({ "gnome", "human", "dwarf", "nightelf", "skyborne" }) do
   local thanks = asList(stylePhrase(st, "thank you"))
   if st and #thanks > 0 then
     local list = {}
-    for _, who in ipairs({ "friend", "bro", "buddy", "dude", "man", "mate", "pal", "guys", "friends" }) do
+    for _, who in ipairs({ "friend", "bro", "buddy", "dude", "man", "mate", "pal", "guys", "friends",
+      "yall", "y'all", "everyone", "all", "team" }) do
       local reps = {}
+      local asWho = ({ yall = "guys", ["y'all"] = "guys", everyone = "guys", all = "guys", team = "guys" })[who] or who
       for _, t in ipairs(thanks) do
-        local f = asList(styleWord(st, who))
-        local fw = f[1] or who
+        local f = asList(styleWord(st, asWho))
+        local fw = f[1] or asWho
         -- dwarf "cheers, lad" already names them: no "cheers, lad, lad"
         local last = (t:match("([%a']+)$") or ""):lower()
         local named = last == fw:lower() or last == "lad" or last == "lass" or last == "friend" or last == "chum"
@@ -1489,6 +1491,12 @@ end
 STYLES.human.words.bug = "hex"; STYLES.human.words.bugs = "hexes"; STYLES.human.words.bugged = "bewitched"
 for k, v in pairs({ similiar = "similar", monrning = "morning", assignement = "assignment", poiont = "point",
   stealling = "stealing", regeant = "reagent", drope = "drop", relm = "realm", finaly = "finally" }) do
+  if CORE.words[k] == nil then CORE.words[k] = v end
+end
+
+-- v0.26: from the 2026-11-27 desktop capture
+for k, v in pairs({ have4 = "have", thne = "the", sstuffs = "stuff", stuffs = "stuff", outta = "out of",
+  gonnna = "going to", becuase = "because", beacuse = "because", teh = "the", taht = "that" }) do
   if CORE.words[k] == nil then CORE.words[k] = v end
 end
 
@@ -1882,7 +1890,22 @@ local CAPS_PLACE = { IF = "Ironforge", SW = "Stormwind", BB = "Booty Bay", SFK =
 local CURSE_WORD = { damn = true, shit = true, crap = true, dang = true, darn = true, dammit = true }
 local CURSE_LEAD = { oh = true, well = true, aw = true, aww = true, ah = true, ugh = true, man = true, holy = true }
 local CURSE_NEXT = { that = true, this = true, it = true, i = true, we = true, you = true, he = true,
-  she = true, they = true, im = true, ["i'm"] = true, thats = true, ["that's"] = true, man = false }
+  she = true, they = true, im = true, ["i'm"] = true, thats = true, ["that's"] = true, man = true,
+  dude = true, bro = true, guys = true, okay = true, ok = true, alright = true, yall = true, lol = true,
+  lmao = true, u = true, ur = true, son = true, girl = true, boys = true }
+local NO_ANSWER_NEXT = { i = true, im = true, ["i'm"] = true, ive = true, ["i've"] = true, we = true,
+  you = true, u = true, it = true, its = true, ["it's"] = true, that = true, thats = true, ["that's"] = true,
+  he = true, she = true, they = true, ["not"] = true, but = true, sorry = true, sry = true, thanks = true,
+  thank = true, thx = true, ty = true, sir = true, man = true, dude = true, bro = true, friend = true,
+  way = true, idea = true, clue = true, lol = true, lmao = true, haha = true, worries = true, problem = true,
+  prob = true, probs = true, need = true, just = true, dont = true, ["don't"] = true, im = true, ill = true,
+  ["i'll"] = true, no = true, nope = true, never = true, buddy = true, mate = true, pal = true, guys = true,
+  yall = true, sadly = true, unfortunately = true, actually = true, really = true, wait = true }
+-- v0.26: "work" and "drop" are only nouns after "my", "the" and friends ("did it work?" stays)
+local NOUN_ONLY = { work = true, working = true, drop = true, drops = true }
+local NOUN_BEFORE = { my = true, your = true, his = true, her = true, our = true, their = true, the = true,
+  a = true, of = true, at = true, from = true, after = true, before = true, any = true, good = true,
+  great = true, nice = true, rare = true, no = true, this = true, that = true, hard = true, some = true }
 local ADJ_CURSE = { damn = true, dang = true, darn = true }
 local ARTICLE = {}
 local CURSE_ADJ = { human = "cursed", gnome = "blasted", dwarf = "blasted", nightelf = "wretched",
@@ -1896,7 +1919,14 @@ local ITS_IS = { super = true, so = true, ["not"] = true, ok = true, okay = true
   just = true, really = true, still = true, too = true, very = true, getting = true, gonna = true,
   ["in"] = true, on = true, over = true, up = true, here = true, there = true, late = true, fun = true,
   hard = true, easy = true, kinda = true, pretty = true, only = true, always = true, never = true,
-  been = true, almost = true, like = true, about = true, worth = true, cool = true, weird = true }
+  been = true, almost = true, like = true, about = true, worth = true, cool = true, weird = true,
+  shiny = true, good = true, bad = true, great = true, nice = true, done = true, ["true"] = true, free = true,
+  cheap = true, broken = true, bugged = true, dead = true, dark = true, cold = true, hot = true, gone = true,
+  ready = true, open = true, closed = true, safe = true, mine = true, yours = true, a = true, an = true,
+  the = true, time = true, raining = true, possible = true, impossible = true, crazy = true, insane = true,
+  funny = true, ok = true, nuts = true, wild = true, huge = true, tiny = true, slow = true, fast = true,
+  quiet = true, busy = true, empty = true, full = true, me = true, you = true, him = true, her = true,
+  us = true, them = true, because = true, cause = true, finally = true, already = true }
 -- v0.21: place names are never rewritten ("the Great Forge" is not "the Splendid Forge"),
 -- typed in any case. Two Capitalised words in a row mid-sentence are treated as a name too.
 local PLACES = { "great forge", "booty bay", "loch modan", "dun modr", "dun morogh", "dun algaz",
@@ -2004,6 +2034,10 @@ function R.Transform(text, db, chatType)
   -- single words
   text = text:gsub("()%f[%w']([%w']+)%f[^%w']()", function(pos, word, after)
     local key = word:lower()
+    if NOUN_ONLY[key] and db.custom[key] == nil and fileWords[key] == nil then
+      local prev = text:sub(1, pos - 1):match("([%a']+)%s*$")
+      if not (prev and NOUN_BEFORE[prev:lower()]) then return nil end
+    end
     if CURSE_WORD[key] and db.custom[key] == nil and fileWords[key] == nil then
       local before = text:sub(1, pos - 1)
       local rest = text:sub(after)
@@ -2061,6 +2095,11 @@ function R.Transform(text, db, chatType)
       more = text:sub(after):find("^%s*[%w\001]")
       -- "they were no help" keeps its "no"; "no, thanks" and a lone "no" still change
       if START_ONLY[key] and not atStart and (more or before:find("%w")) then return nil end
+      -- "no omens right now" is not an answer; "no i dont" and "no, thanks" are
+      if key == "no" and atStart and more then
+        local nx = text:sub(after):match("^%s+([%w']+)")
+        if nx and not NO_ANSWER_NEXT[nx:lower()] and not text:sub(after):find("^%s*[,%.!%?]") then return nil end
+      end
     end
     -- "ah, you did it" stays "Ah"; "AH" or "the ah" is the auction house
     -- 'I'm trying to say "AH"' means the word itself
@@ -2074,7 +2113,9 @@ function R.Transform(text, db, chatType)
     -- "its super long" -> "it's super long"; "its turn" keeps "its"
     if key == "its" then
       local nextWord = text:sub(after):match("^%s+([%w']+)")
-      if nextWord and ITS_IS[nextWord:lower()] then return matchCase(word, "it's") end
+      if nextWord and (ITS_IS[nextWord:lower()] or (#nextWord > 4 and nextWord:lower():find("ing$"))) then
+        return matchCase(word, "it's")
+      end
     end
     local rep
     if NICE_ADJ[key] and db.custom[key] == nil and fileWords[key] == nil and not db.removed[key] then
