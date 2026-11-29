@@ -459,13 +459,13 @@ local S_LAUGH = { "*laughs like a breeze*", "*chuckles*", "*grins skyward*" }
 local S_THANKS = { "my thanks, on the wind", "the skies thank you", "many thanks" }
 local S_HI = { "fair winds", "well met", "greetings" }
 local S_BYE = { "fair winds", "may the sky carry you", "until the winds bring us together" }
-local S_GRATS = { "soaring work", "well done", "high-flying work" }
+local S_GRATS = { "sky-blessed work", "well done", "masterful work" }
 
 STYLES.skyborne = {
   label = "Skyborne: fair winds, by the open sky",
   base = "human",
-  flair = { "*ruffles their feathers*", "*glances at the sky*", "*lets the wind catch their hair*",
-            "*stretches as if to take flight*" },
+  flair = { "*brushes back a lock of silver hair*", "*glances at the sky*", "*lets the wind catch their hair*",
+            "*traces a faint rune in the air*" },
   words = {
     k = S_OK, ok = S_OK, okay = S_OK, kk = S_OK, alright = S_OK, aight = S_OK,
     wow = S_WOW, omg = S_WOW, woah = S_WOW, whoa = S_WOW,
@@ -476,18 +476,18 @@ STYLES.skyborne = {
     hi = S_HI, hello = S_HI, hey = "fair winds", yo = "fair winds",
     bye = S_BYE, cya = S_BYE, bb = S_BYE, ttyl = S_BYE,
     gz = S_GRATS, grats = S_GRATS, gratz = S_GRATS, congrats = S_GRATS, gj = S_GRATS, wp = S_GRATS,
-    noob = "fledgling", noobs = "fledglings", kids = "fledglings", kid = "fledgling", fast = "swift as a gale", quick = "swift as a gale",
-    slow = "slow as fog", tired = "wing-weary", brb = "I'll be back on the next breeze",
+    noob = "youngling", noobs = "younglings", kids = "younglings", kid = "youngling", fast = "swift as a gale", quick = "swift as a gale",
+    slow = "slow as fog", tired = "storm-spent", brb = "I'll be back on the next breeze",
     gtg = "the winds call me away", g2g = "the winds call me away",
-    ding = { "Ding! I soar higher", "Ding! The winds lift me higher" },
+    ding = { "Ding! I rise higher", "Ding! The winds lift me higher" },
   },
   phrases = {
     { "good luck", "fair winds to you" },
     { "gl", "fair winds to you" },
-    { "let's go", { "let us take flight", "onward, on the wind" } },
-    { "lets go", { "let us take flight", "onward, on the wind" } },
-    { "i'm dead", "I have fallen from the sky" },
-    { "im dead", "I have fallen from the sky" },
+    { "let's go", { "let us ride the wind", "onward, on the wind" } },
+    { "lets go", { "let us ride the wind", "onward, on the wind" } },
+    { "i'm dead", "the storm has taken me" },
+    { "im dead", "the storm has taken me" },
     { "good night", "may the night winds be gentle" },
     { "oh my god", "by the winds" },
     { "holy crap", "storms above" },
@@ -988,12 +988,12 @@ addMore("nightelf", {
 addMore("skyborne", {
   wb = "welcome back on the wind", tank = "windbreak", tanks = "windbreaks",
   hf = "enjoy the open sky", hiya = "fair winds", howdy = "fair winds",
-  aww = "*fluffs feathers happily*", ew = "foul as a swamp breeze", eww = "foul as a swamp breeze",
+  aww = "*smiles, eyes bright as starlight*", ew = "foul as a swamp breeze", eww = "foul as a swamp breeze",
 }, {
-  { "going to bed", "time to roost" },
+  { "going to bed", "time to rest beneath the stars" },
   { "need a tank", "we need a windbreak" },
-  { "brb going to bed", "time to roost" },
-  { "going to sleep", "time to roost" },
+  { "brb going to bed", "time to rest beneath the stars" },
+  { "going to sleep", "time to rest beneath the stars" },
   { "gotta go", "the winds call me away" },
   { "have to go", "the winds call me away" },
   { "welcome back", "welcome back on the wind" },
@@ -1001,7 +1001,7 @@ addMore("skyborne", {
   { "hows it going", "how are the winds treating you" },
   { "nice to meet you", "well met under open sky" },
   { "thanks for the help", "my thanks, you were a fair wind" },
-  { "that was fun", "what a fine flight that was" },
+  { "that was fun", "what a fine journey that was" },
   { "that was close", "that was a near fall" },
   { "let's go again", "once more into the wind" },
   { "lets go again", "once more into the wind" },
@@ -1068,7 +1068,7 @@ addMore("dwarf", { school = "the schoolhouse", sleepy = "fair knackered" }, {
   { "getting sleepy", "gettin' fair knackered" },
 })
 addMore("nightelf", { sleepy = "ready for the dreaming", discord = "the whispering stones" }, {})
-addMore("skyborne", { sleepy = "ready to roost", discord = "the wind-whispers" }, {})
+addMore("skyborne", { sleepy = "ready to rest beneath the stars", discord = "the wind-whispers" }, {})
 
 -- v0.11: words JJ is likely to type (from project chat and captures)
 for k, v in pairs({
@@ -1203,17 +1203,17 @@ addMore("nightelf", {
   { "later guys", "Ishnu-dal-dieb, friends" },
 })
 addMore("skyborne", {
-  tonight = "under tonight's sky", tomorrow = "on tomorrow's wind", upstairs = "up to the high perch",
-  downstairs = "down to the low roost", bugs = "storm-gremlins", dead = "grounded for good",
-  died = "fell from the sky", heck = "by feather and gale", whoops = "a wing-slip",
+  tonight = "under tonight's sky", tomorrow = "on tomorrow's wind", upstairs = "up to the high terrace",
+  downstairs = "down to the lower hall", bugs = "storm-gremlins", dead = "laid low",
+  died = "fell", heck = "by sky and star", whoops = "a misstep on the wind",
 }, {
   { "i think", "the wind tells me" },
-  { "hold on", "hold your feathers" },
+  { "hold on", "a moment, let the winds settle" },
   { "that's weird", "how strange the winds blow" },
   { "thats weird", "how strange the winds blow" },
   { "see you later", "fair winds till we meet" },
   { "later guys", "fair winds, friends" },
-  { "going upstairs", "flying up to the high perch" },
+  { "going upstairs", "climbing up to the high terrace" },
 })
 
 -- v0.13: from the 2026-11-21 capture
@@ -1314,8 +1314,8 @@ setPhrases("nightelf", {
 })
 setPhrases("skyborne", {
   { "im sorry", "I'm sorry, truly" }, { "i'm sorry", "I'm sorry, truly" },
-  { "heck yeah", "by feather and gale, yes" }, { "heck yes", "by feather and gale, yes" },
-  { "get tired", "grow wing-weary" },
+  { "heck yeah", "by sky and star, yes" }, { "heck yes", "by sky and star, yes" },
+  { "get tired", "grow storm-spent" },
 })
 SAME_AS.upstiars = "upstairs"; SAME_AS.upstars = "upstairs"; SAME_AS.downstiars = "downstairs"
 copySame(CORE.words)
@@ -1331,7 +1331,7 @@ SAME_AS.beleive = "believe"; SAME_AS.belive = "believe"
 copySame(CORE.words)
 for _, st in pairs(STYLES) do copySame(st.words) end
 local CIAO = { human = "farewell", gnome = "toodle-oo", dwarf = "cheerio", nightelf = "farewell",
-  skyborne = "fly safe" }
+  skyborne = "fair winds" }
 local NICE_WORK = { human = "fine work", gnome = "splendid work", dwarf = "braw work",
   nightelf = "well done", skyborne = "lovely work" }
 for name, w in pairs(NICE_WORK) do
@@ -1352,7 +1352,7 @@ for name, s in pairs({
     what = "what in the name of all gears" },
   dwarf = { yes = "och, aye", no = "nae chance", it = "och, blast it", what = "what in the Titans' name" },
   nightelf = { yes = "indeed, by Elune", no = "never, by Elune", it = "curses", what = "what by Elune's light" },
-  skyborne = { yes = "by feather and gale, yes", no = "by feather and gale, no", it = "storms take it",
+  skyborne = { yes = "by sky and star, yes", no = "by sky and star, no", it = "storms take it",
     what = "what in the storms" },
 }) do
   local list = {}
@@ -1403,7 +1403,7 @@ for _, st in pairs(STYLES) do copySame(st.words) end
 STYLES.gnome.words.tired = "weary"; STYLES.gnome.words.sleepy = "weary"
 STYLES.dwarf.words.tired = "knackered"
 setPhrases("gnome", { { "get tired", "start winding down" }, { "drop rate", "drop odds" },
-  { "getting tired", "winding down" }, { "i think", "I reckon" }, { "working on", "tinkering away at" } })
+  { "getting tired", "winding down" }, { "i think", "I reckon" }, { "its working on", "it's tinkering away at" }, { "working on", "tinkering away at" } })
 setPhrases("dwarf", { { "get tired", "get knackered" } })
 -- "okay so ..." is a sentence start, not an answer
 for name, w in pairs({ human = "well then, so", gnome = "right, so", dwarf = "right then, so",
@@ -1649,8 +1649,8 @@ local CLASS = {
                    "My glaive has sung in these woods for longer than you have been alive." },
       gnome = { "People laugh at a gnome warrior. Then they look down. Way down. Too late.",
                 "I've reinforced my armor with a few springs. For bounce, you understand." },
-      skyborne = { "The wind at my back, a blade in my talons. What else does a warrior need?",
-                   "I fight on the ground, but my heart still dives like a falcon." },
+      skyborne = { "The wind at my back, a blade in my hand. What else does a warrior need?",
+                   "My people were raised among the storms. A little thunder in a fight feels like home." },
     },
   },
   PALADIN = {
@@ -1689,8 +1689,8 @@ local CLASS = {
                 "Me rifle an' me beast. Best two companions a dwarf could ask for." },
       nightelf = { "My nightsaber and I have shared ten thousand moonlit hunts.",
                    "Elune guides the arrow. I simply let it go." },
-      skyborne = { "From above, every rabbit is a target. From down here, they're just cute.",
-                   "My hawk sees farther than any spyglass. Don't you, beautiful?" },
+      skyborne = { "From a high ridge, every rabbit is a target. Up close, they're just cute.",
+                   "My pet sees farther than any spyglass. Don't you, beautiful?" },
     },
   },
   ROGUE = {
@@ -1717,8 +1717,8 @@ local CLASS = {
       gnome = { "Small, quiet, and very, very pointy. The perfect design.",
                 "I've built a lockpick that picks the lock and leaves a polite note.",
                 "Most folk never see me coming. Most folk never see me at all, frankly." },
-      skyborne = { "I drop from the clouds. Nobody watches the clouds.",
-                   "My feathers make no sound. Shame about my laughing." },
+      skyborne = { "I move like the wind through tall grass. Nobody watches the grass.",
+                   "My footsteps make no sound. Shame about my laughing." },
     },
   },
   PRIEST = {
@@ -1776,7 +1776,7 @@ local CLASS = {
       gnome = { "Arcane plus engineering equals results. Occasionally on fire.",
                 "I once polymorphed my own toolbox. It's still a very nice sheep." },
       skyborne = { "Magic is like the wind. You can't hold it, only shape where it blows.",
-                   "I'd teleport us home, but flying is half the fun." },
+                   "I'd teleport us home, but the view on the road is half the fun." },
     },
   },
   WARLOCK = {
@@ -1811,8 +1811,8 @@ local CLASS = {
       },
       nightelf = { "Cenarius taught us that every tree is a promise kept.",
                    "I dreamt of the Emerald Dream again. The colors never fade." },
-      skyborne = { "Bird form? Please. I was a bird before it was a form.",
-                   "Nature and sky are one song. I just hum the high notes." },
+      skyborne = { "The storms and the green are one song. I just hum the high notes.",
+                   "Ask the clouds about tomorrow. They gossip, but they are rarely wrong." },
     },
   },
 }
@@ -2388,23 +2388,23 @@ local BANTER = {
   },
   skyborne = {
     "Feel that breeze? The winds are restless tonight.",
-    "*ruffles feathers and settles closer to the fire*",
-    "From up high, campfires look like little stars that fell and decided to stay.",
-    "I prefer a perch to a bedroll, but I'll make an exception for good company.",
+    "*pulls a starlit cloak tighter and settles closer to the fire*",
+    "From the high terraces, campfires look like little stars that fell and decided to stay.",
+    "I prefer a bed under open sky, but I'll take a tent for good company.",
     "Fair winds, friends. May tomorrow's skies be clear.",
     "The ground is so very still. I don't know how you walkers bear it.",
-    "*preens a wing absent-mindedly while watching the sparks rise*",
-    "Storm's coming from the west. I can feel it in my pinions.",
+    "*hums an old sky-song while watching the sparks rise*",
+    "Storm's coming from the west. I can feel it tingle in my fingertips.",
     "Every sunrise looks better from a mountaintop. Remind me to show you one.",
     "The sparks fly so freely. I envy them a little.",
     "Rest well. If anything stirs, I'll hear it on the wind.",
     "My grandmother could read the clouds like a book. I'm still on the first page.",
     "*tilts head, listening to something far off on the breeze*",
     "Nothing tastes better than a meal cooked under an open sky.",
-    "Have you ever ridden a thermal at dawn? There's nothing like it.",
+    "Have you ever watched a storm roll in from a high terrace? There's nothing like it.",
     "The air is thin and clean here. Good for thinking.",
     "Some say the sky has no edge. I mean to find out.",
-    "Warm wings and a full belly. A fine end to the day.",
+    "Warm hands and a full belly. A fine end to the day.",
   },
 }
 
@@ -2462,14 +2462,14 @@ local SILLY = {
     "Yes, my ears can hear that. Yes, all of it. Please stop.",
   },
   skyborne = {
-    "Has anyone seen my other feather? It was right here. On my body.",
-    "Walking is just very slow, very boring falling.",
-    "I tried to hold a cup with my wings once. Do not ask about the tavern.",
-    "*preens a ruffled wing, sneezes, and loses three feathers*",
-    "Humans ask if I can fly. I ask if they can stop asking.",
-    "Some birds sing at dawn. I prefer to sing at you.",
+    "Has anyone seen my other earring? It was right here. On my ear.",
+    "Being this tall means I always see the top of your head. You missed a spot.",
+    "I tried to fit through a dwarven doorway once. Do not ask about the tavern.",
+    "*bumps their head on a low branch and pretends it was on purpose*",
+    "Humans ask why I am blue. I ask why they are so pink.",
+    "Some folk sing at dawn. I prefer to sing at you.",
     "I'm not lost. I'm simply exploring the wrong direction with great confidence.",
-    "Never challenge a Skyborne to a staring contest. We have spare eyelids.",
+    "Never challenge a Skyborne to a staring contest. We have had centuries of practice.",
     "*hops onto a crate to be taller, then looks very pleased about it*",
     "If anyone needs me, I'll be on top of the nearest roof. As usual.",
   },
@@ -2525,16 +2525,16 @@ local PARTYTALK = {
     "Onward, beneath the stars.",
   },
   skyborne = {
-    "Wings together, everyone! Well, arms. Whatever you've got.",
-    "I'll scout ahead. From above. Where it's safe. For me.",
-    "Fine flying, all! Erm, fine walking. You know what I mean.",
-    "Stay close. If you get lost, look up. I'll be the one circling.",
-    "Good fight! My feathers are only slightly singed.",
+    "Together now, everyone! Shoulder to shoulder.",
+    "I'll scout ahead. Quietly. Mostly quietly.",
+    "Fine work, all! The winds favored us.",
+    "Stay close. If you get lost, look for the tall blue one. That's me.",
+    "Good fight! My hair is only slightly singed.",
     "Ready when you are. The wind is in our favor today.",
-    "If anyone falls, I'll swoop in. Metaphorically. I can't carry you.",
-    "*fluffs up feathers and nods to each member of the group*",
-    "Healer, thank you. My plumage owes you its life.",
-    "Onward and upward! Mostly onward. Upward is just me.",
+    "If anyone falls, I'll be there. I can't carry you, but I'll cheer very loudly.",
+    "*bows gracefully to each member of the group*",
+    "Healer, thank you. I owe you my life, and probably my hair.",
+    "Onward, with the wind at our backs!",
   },
 }
 
