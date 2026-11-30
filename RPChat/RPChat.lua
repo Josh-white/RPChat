@@ -1500,6 +1500,50 @@ for k, v in pairs({ have4 = "have", thne = "the", sstuffs = "stuff", stuffs = "s
   if CORE.words[k] == nil then CORE.words[k] = v end
 end
 
+-- v0.28: from the 2026-11-30 skyborne capture and a human paladin's /rp share
+-- computer names stay as typed ("steam deck" was reading as "pocket tome"), and so does "hearth"
+local function dropPhrase(name, from)
+  local st = STYLES[name]
+  if not st then return end
+  for i = #st.phrases, 1, -1 do
+    if st.phrases[i][1] == from then table.remove(st.phrases, i) end
+  end
+end
+for _, k in ipairs({ "pc", "desktop", "laptop", "hearth" }) do CORE.words[k] = nil end
+for _, name in ipairs({ "gnome", "human", "dwarf", "nightelf", "skyborne" }) do
+  local st = STYLES[name]
+  for _, k in ipairs({ "pc", "desktop", "laptop", "hearth" }) do st.words[k] = nil end
+  dropPhrase(name, "steam deck")
+  setPhrases(name, {
+    { "no shit", "you don't say" }, { "laughing so hard", "laughing so hard" },
+    { "laugh so hard", "laugh so hard" }, { "laughed so hard", "laughed so hard" },
+    { "its all good", "all is well" }, { "it's all good", "all is well" },
+    { "havent died", "have not fallen" }, { "haven't died", "have not fallen" },
+    { "have not died", "have not fallen" }, { "hasnt died", "has not fallen" },
+    { "hasn't died", "has not fallen" }, { "a rez", "a resurrection" }, { "a res", "a resurrection" },
+    { "ive gotta", "I've got to" }, { "i've gotta", "I've got to" }, { "grad your", "grab your" },
+    { "right quick", "right quickly" }, { "dead mines", "Deadmines" },
+  })
+end
+-- the skyborne "tank" reads as a shield wall, not a "windbreak"
+for k, v in pairs({ tank = "stormshield", tanks = "stormshields", tanking = "holding the storm back" }) do
+  STYLES.skyborne.words[k] = v
+end
+setPhrase("skyborne", "need a tank", "we need a stormshield")
+-- "pulled everyone" lures them, rather than "drew everyone"
+for _, st in pairs(STYLES) do
+  if st.words.pull == "draw" then st.words.pull = "lure" end
+  if st.words.pulled == "drew" then st.words.pulled = "lured" end
+  if type(st.words.cool) == "table" then
+    for i, v in ipairs(st.words.cool) do if v == "fine" then st.words.cool[i] = "grand" end end
+  end
+end
+for k, v in pairs({ hows = "how's", nexst = "next", abvout = "about", misss = "miss", littlle = "little",
+  youi = "you", loggin = "logging", eachother = "each other", thiefs = "thieves", stlye = "style",
+  grp = "group", thousnd = "thousand", ty4 = "thanks for" }) do
+  if CORE.words[k] == nil then CORE.words[k] = v end
+end
+
 local ALIAS = { medieval = "human", knight = "human", nelf = "nightelf", elf = "nightelf",
                 kaldorei = "nightelf", nightelves = "nightelf", dwarves = "dwarf", gnomes = "gnome",
                 humans = "human", sky = "skyborne" }
@@ -1868,7 +1912,8 @@ local OPENERS = { sry = true, srry = true, soz = true, sorry = true }
 -- a line that starts with one of these is a question, even without the "?"
 local QUESTION = { how = true, what = true, where = true, why = true, who = true, whos = true,
   when = true, which = true, is = true, are = true, can = true, could = true, does = true,
-  did = true, would = true, should = true, was = true, were = true, wanna = true }
+  did = true, would = true, should = true, was = true, were = true, wanna = true,
+  ["how's"] = true, hows = true, whats = true, ["what's"] = true }
 
 -- v0.21: "do you need help" is a question too, but "do it" and "have fun" are not
 local QUESTION_IF_WHO = { ["do"] = true, have = true, has = true, will = true, shall = true, am = true,
@@ -1903,6 +1948,14 @@ local NO_ANSWER_NEXT = { i = true, im = true, ["i'm"] = true, ive = true, ["i've
   yall = true, sadly = true, unfortunately = true, actually = true, really = true, wait = true }
 -- v0.26: "work" and "drop" are only nouns after "my", "the" and friends ("did it work?" stays)
 local NOUN_ONLY = { work = true, working = true, drop = true, drops = true }
+local DET_BEFORE = { the = true, a = true, an = true, this = true, that = true, my = true, our = true,
+  your = true, his = true, her = true, their = true, damn = true, dang = true, darn = true, big = true }
+-- v0.28: "go farm for mats" gathers, "the outskirts of the farm" is still a farm
+local VERB_ONLY = { farm = true }
+-- "did that work?" asks about it working
+local ASK_AUX = { did = true, does = true, ["do"] = true, will = true, would = true, can = true,
+  could = true, should = true, might = true, may = true, didnt = true, ["didn't"] = true,
+  doesnt = true, ["doesn't"] = true, wont = true, ["won't"] = true }
 local NOUN_BEFORE = { my = true, your = true, his = true, her = true, our = true, their = true, the = true,
   a = true, of = true, at = true, from = true, after = true, before = true, any = true, good = true,
   great = true, nice = true, rare = true, no = true, this = true, that = true, hard = true, some = true }
@@ -1942,18 +1995,28 @@ local PLACES = { "great forge", "booty bay", "loch modan", "dun modr", "dun moro
   "wetlands", "westfall", "duskwood", "goldshire", "lakeshire", "thelsamar", "kharanos", "gnomeregan",
   "uldaman", "hinterlands", "badlands", "stranglethorn", "darkshore", "ashenvale", "stonetalon",
   "teldrassil", "auberdine", "astranaar", "feralas", "tanaris", "silithus", "winterspring",
-  "felwood", "azshara", "desolace", "dustwallow", "southshore", "hillsbrad", "arathi", "alterac" }
+  "felwood", "azshara", "desolace", "dustwallow", "southshore", "hillsbrad", "arathi", "alterac",
+  "darkshire", "redridge", "menethil", "thelsamar" }
 table.sort(PLACES, function(a, b) return #a > #b end)
 -- v0.23: places people often type as two words or misspell
 local PLACE_FIX = { { "stone talan", "Stonetalon" }, { "stone talon", "Stonetalon" },
   { "stonetalan", "Stonetalon" }, { "loch modon", "Loch Modan" }, { "iron forge", "Ironforge" },
   { "storm wind", "Stormwind" }, { "wet lands", "Wetlands" }, { "dun morough", "Dun Morogh" },
-  { "dun moroh", "Dun Morogh" }, { "darnasus", "Darnassus" }, { "stormind", "Stormwind" }, { "stromwind", "Stormwind" }, { "gnomergan", "Gnomeregan" } }
+  { "dun moroh", "Dun Morogh" }, { "south shore", "Southshore" }, { "menthil harbor", "Menethil Harbor" }, { "menthil", "Menethil" },
+  { "darnasas", "Darnassus" }, { "darnasis", "Darnassus" }, { "dead mines", "Deadmines" },
+  { "thousnd needles", "Thousand Needles" }, { "darnasus", "Darnassus" }, { "stormind", "Stormwind" }, { "stromwind", "Stormwind" }, { "gnomergan", "Gnomeregan" } }
 
 function R.Transform(text, db, chatType)
   db = db or RPChatDB
   -- v0.25: the end punctuation belongs to the last sentence ("Is it worth it? That is 58 silver.")
-  local lastSentence = text:match("^.*[%.!%?]%s+(%S.*)$") or text
+  -- v0.28: macro text ("#showtooltip ...") is sent exactly as typed
+  if text:find("^%s*#") then return text end
+  -- "C.O.D. is disabled" is one sentence: dots inside short forms are hidden while we look
+  local function hideDots(s)
+    return (s:gsub("%f[%a]%a%.%a%.[%a%.]*", function(m) return (m:gsub("%.", "\004")) end))
+  end
+  local lastSentence = hideDots(text):match("^.*[%.!%?]%s+(%S.*)$") or text
+  lastSentence = lastSentence:gsub("\004", ".")
   local opening = (lastSentence:match("^%s*([%a']+)") or ""):lower()
   local second = (lastSentence:match("^%s*[%a']+%s+([%a']+)") or ""):lower()
   local askedAnywhere = false
@@ -1983,6 +2046,15 @@ function R.Transform(text, db, chatType)
     end)
     if opening ~= "" then opening = opening:lower() end
   end
+  -- v0.28: "you guys on DC?" means Discord; "go to Darn" is Darnassus; "off the damn" is the dam
+  text = text:gsub("(%f[%a][OoIi]n%s+)[Dd][Cc]%f[^%w']", "%1discord")
+    :gsub("(%f[%a][Jj]oin%s+)[Dd][Cc]%f[^%w']", "%1discord")
+  for _, w in ipairs({ "to", "in", "at", "from", "near" }) do
+    text = text:gsub("(%f[%a]" .. ciPattern(w) .. "%s+)Darn%f[^%w']", "%1Darnassus")
+  end
+  text = text:gsub("(%f[%a][Oo]ff%s+)([Dd])amn%f[^%w']", "%1the %2am")
+    :gsub("(%f[%a][Tt]he%s+)([Dd])amn(%s*)$", "%1%2am%3")
+    :gsub("(%f[%a][Tt]he%s+)([Dd])amn(%s*[%.!,])", "%1%2am%3")
   for _, fix in ipairs(PLACE_FIX) do
     if text:lower():find(fix[1], 1, true) then
       text = text:gsub("%f[%w']" .. ciPattern(fix[1]) .. "%f[^%w']", function() return stash(fix[2]) end)
@@ -2037,6 +2109,15 @@ function R.Transform(text, db, chatType)
     if NOUN_ONLY[key] and db.custom[key] == nil and fileWords[key] == nil then
       local prev = text:sub(1, pos - 1):match("([%a']+)%s*$")
       if not (prev and NOUN_BEFORE[prev:lower()]) then return nil end
+      local pl = prev:lower()
+      if pl == "that" or pl == "this" or pl == "it" then
+        local pp = text:sub(1, pos - 1):match("([%a']+)%s+[%a']+%s*$")
+        if pp and ASK_AUX[pp:lower()] then return nil end
+      end
+    end
+    if VERB_ONLY[key] and db.custom[key] == nil and fileWords[key] == nil then
+      local prev = text:sub(1, pos - 1):match("([%a']+)%s*$")
+      if prev and NOUN_BEFORE[prev:lower()] then return nil end
     end
     if CURSE_WORD[key] and db.custom[key] == nil and fileWords[key] == nil then
       local before = text:sub(1, pos - 1)
@@ -2128,6 +2209,11 @@ function R.Transform(text, db, chatType)
     end
     rep = rep or pick(key, lookup(db, key))
     if not rep then return nil end
+    -- v0.28: "the damn boss" -> "the cursed warlord", not "the cursed the warlord"
+    if type(rep) == "string" and (rep:find("^the ") or rep:find("^their ")) then
+      local prev = text:sub(1, pos - 1):match("([%a']+)%s*$")
+      if prev and DET_BEFORE[prev:lower()] then rep = rep:gsub("^%a+ ", "") end
+    end
     if PLACE_ONLY[key] then
       -- "AH" is an abbreviation, not shouting: "Auction House"
       rep = rep:gsub("(%a)(%a*)", function(a, b) return a:upper() .. b end)
@@ -2156,15 +2242,18 @@ function R.Transform(text, db, chatType)
   end)
   -- a line that ends on "brb," loses the comma
   text = text:gsub(",+%s*$", "")
+  -- v0.28: "*grins*. As do I." -> "*grins* As do I."
+  text = text:gsub("(%*[%a][^%*]-%*)%.(%s)", "%1%2")
 
   -- emotes read "Name waves.", so their first letter stays lower case
   if db.capitalize and chatType ~= "EMOTE" then
     text = text:gsub("^(%l)", string.upper)
     -- "*cackles* you still like it" -> "*cackles* You still like it"
     text = text:gsub("^(%*[^%*]+%*%s+)(%l)", function(a, b) return a .. b:upper() end)
-    text = text:gsub("([%.!%?]%s+)(%l)", function(a, b) return a .. b:upper() end)
+    text = hideDots(text):gsub("([%.!%?]%s+)(%l)", function(a, b) return a .. b:upper() end)
+    text = text:gsub("\004", ".")
   end
-  if db.punctuate and text:find("%a") and not text:find("[%.!%?%*%)\"']$")
+  if db.punctuate and text:find("%a") and not text:find("[%.!%?%*%)%]\"'/]$")
      and not text:find("|[rhtak]$") then
     local exclaim = opening == "what" and saidWhatA
     if exclaim then text = text .. "!"
