@@ -1544,6 +1544,18 @@ for k, v in pairs({ hows = "how's", nexst = "next", abvout = "about", misss = "m
   if CORE.words[k] == nil then CORE.words[k] = v end
 end
 
+-- v0.29: from the 2026-12-03 capture
+for k, v in pairs({ shoulda = "should have", coulda = "could have", woulda = "would have",
+  musta = "must have" }) do
+  if CORE.words[k] == nil then CORE.words[k] = v end
+end
+for _, name in ipairs({ "gnome", "human", "dwarf", "nightelf", "skyborne" }) do
+  local list = { { "pulled back", "pulled back" }, { "pull back", "pull back" },
+    { "pulling back", "pulling back" }, { "food buff", "well-fed blessing" },
+    { "food buffs", "well-fed blessings" } }
+  setPhrases(name, list)
+end
+
 local ALIAS = { medieval = "human", knight = "human", nelf = "nightelf", elf = "nightelf",
                 kaldorei = "nightelf", nightelves = "nightelf", dwarves = "dwarf", gnomes = "gnome",
                 humans = "human", sky = "skyborne" }
@@ -1909,6 +1921,16 @@ local NICE_ADJ_BY_STYLE = { human = "fine", gnome = "splendid", dwarf = "braw", 
 local NOT_NOUN = { to = true, as = true, of = true, but = true, ["if"] = true,
   when = true, now = true, though = true, too = true, guys = true, everyone = true, all = true, man = true }
 local OPENERS = { sry = true, srry = true, soz = true, sorry = true }
+-- v0.29: "yeah i think it is" -> "Aye, lad, I reckon it is"; "ty couldnt find it" -> "Thanks, could not..."
+local LEAD_COMMA = { yeah = true, yea = true, yep = true, yup = true, ya = true, ty = true, thx = true,
+  yes = true }
+-- typos fixed before anything else, so "thansk yhall" reads like "thanks yall"
+local PRE_TYPO = { thansk = "thanks", thnaks = "thanks", tahnks = "thanks", yhall = "yall",
+  ehre = "here", lo9oking = "looking", thakn = "thank", thnak = "thank" }
+-- "u died bro?" -> "You fell, comrade?"
+local ADDRESS_END = { bro = true, bruh = true, dude = true, buddy = true, mate = true, homie = true }
+local NO_LEAD_COMMA_NEXT = { ["for"] = true, so = true, all = true, everyone = true, guys = true,
+  yall = true, again = true, much = true, very = true, sir = true, please = true, sure = true }
 -- a line that starts with one of these is a question, even without the "?"
 local QUESTION = { how = true, what = true, where = true, why = true, who = true, whos = true,
   when = true, which = true, is = true, are = true, can = true, could = true, does = true,
@@ -2015,6 +2037,12 @@ function R.Transform(text, db, chatType)
   local function hideDots(s)
     return (s:gsub("%f[%a]%a%.%a%.[%a%.]*", function(m) return (m:gsub("%.", "\004")) end))
   end
+  text = text:gsub("%f[%w']([%w']+)%f[^%w']", function(w)
+    local fix = PRE_TYPO[w:lower()]
+    if not fix then return nil end
+    if w:find("^%u") then fix = fix:gsub("^%l", string.upper) end
+    return fix
+  end)
   local lastSentence = hideDots(text):match("^.*[%.!%?]%s+(%S.*)$") or text
   lastSentence = lastSentence:gsub("\004", ".")
   local opening = (lastSentence:match("^%s*([%a']+)") or ""):lower()
@@ -2155,7 +2183,7 @@ function R.Transform(text, db, chatType)
       end
       if word == "IF" then return nil end
     elseif CAPS_PLACE[word] then return CAPS_PLACE[word] end
-    local first = START_ONLY[key] or OPENERS[key]
+    local first = START_ONLY[key] or OPENERS[key] or LEAD_COMMA[key]
     -- "The Great Forge", "Booty Bay": a Capitalised word beside another mid-sentence is a name
     if word:find("^%u%l") then
       local before = text:sub(1, pos - 1)
@@ -2221,7 +2249,13 @@ function R.Transform(text, db, chatType)
       rep = matchCase(abbrev and key or word, rep)
     end
     -- "sry tank is drinking" -> "Terribly sorry, bulwark is recharging", "nope not today" -> "Negative, not today"
-    if first and atStart and more and rep:find("[%w']$") then rep = rep .. "," end
+    if ADDRESS_END[key] and text:sub(after):find("^[%s%.!%?]*$") and text:sub(1, pos - 1):find("[%w']%s+$") then
+      rep = ", " .. rep
+    end
+    if first and atStart and more and rep:find("[%w']$") then
+      local nx = LEAD_COMMA[key] and text:sub(after):match("^%s+([%w']+)")
+      if not (nx and NO_LEAD_COMMA_NEXT[nx:lower()]) and rep:lower() ~= "aye aye" then rep = rep .. "," end
+    end
     return rep
   end)
 
@@ -2240,6 +2274,7 @@ function R.Transform(text, db, chatType)
        or l:find("^ur") or l:find("^uk") or l == "u" then return nil end
     return a .. "n " .. w
   end)
+  text = text:gsub("(%S)%s+,%s", "%1, ")
   -- a line that ends on "brb," loses the comma
   text = text:gsub(",+%s*$", "")
   -- v0.28: "*grins*. As do I." -> "*grins* As do I."
