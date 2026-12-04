@@ -69,3 +69,7 @@ To share it, type `/rp share`. A window opens with your recent lines already sel
 - Many words have several possible replacements, picked at random.
 - If a rewritten line would go over the 255 character limit, your original line is sent instead.
 - If a line ever fails to send in a dungeon or in combat, type `/rp off` and let us know.
+
+## Also here
+
+**[FarmLedger](FarmLedger/)**: a farm session tracker (gold/hour, XP/hour, loot value from Goldwright or vendor prices). See its own README.
