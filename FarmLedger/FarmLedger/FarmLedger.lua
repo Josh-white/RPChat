@@ -17,7 +17,7 @@
 
 local ADDON = ...
 local NEW_SESSION_AFTER = 30 * 60 -- logged out longer than this: the next login starts a new session
-local TAG_KEEP = 600              -- seconds a mob you hit stays "yours" for the kill count
+local MATCH_WINDOW = 180          -- seconds an XP kill can be paired with the corpse you loot
 local PRICE_CACHE = 60            -- seconds an item's price is reused before it's looked up again
 
 local db, cdb  -- FarmLedgerDB (account: window), FarmLedgerCharDB (this character: session)
@@ -572,32 +572,44 @@ local function parseCoins(msg)
   return c
 end
 
-local tagged = {}   -- mob GUID -> time you or your group last hit it
 local lastXP, lastMax, lastLevel
 local inCombat, pullXP = false, 0
 
-local MINE = (COMBATLOG_OBJECT_AFFILIATION_MINE or 1) + (COMBATLOG_OBJECT_AFFILIATION_PARTY or 2) + (COMBATLOG_OBJECT_AFFILIATION_RAID or 4)
+-- Kills. The combat log is closed to add-ons on Forever, so a kill is counted from the
+-- "X dies, you gain N experience" message, or from looting a corpse for mobs that give no XP
+-- (grey mobs, max level). A looted corpse that already gave an XP kill isn't counted twice.
+local KILL_XP = (COMBATLOG_XPGAIN_FIRSTPERSON or "%s dies, you gain %d experience."):match("^%%s(.-)%%d") or " dies, "
+local looted = {}       -- corpse GUID -> time looted
+local unmatched, unmatchedAt = 0, 0 -- XP kills not yet paired with a looted corpse
 
-local function onCombatLog()
-  local _, sub, _, srcGUID, _, srcFlags, _, dstGUID = CombatLogGetCurrentEventInfo()
-  if sub == "UNIT_DIED" then
-    if dstGUID and tagged[dstGUID] then
-      tagged[dstGUID] = nil
-      if not paused() then S.kills = S.kills + 1 end
-    end
-    return
-  end
-  if srcFlags and bit.band(srcFlags, MINE) ~= 0 and dstGUID and dstGUID:match("^Creature") then
-    if sub:match("_DAMAGE$") or sub:match("_MISSED$") or sub == "SPELL_AURA_APPLIED" then
-      tagged[dstGUID] = now()
+local function onXPKill(msg)
+  if paused() or not (msg and msg:find(KILL_XP, 1, true)) then return end
+  S.kills = S.kills + 1
+  if now() - unmatchedAt > MATCH_WINDOW then unmatched = 0 end
+  unmatched, unmatchedAt = unmatched + 1, now()
+end
+
+local function onLootReady()
+  if paused() or not GetLootSourceInfo or not GetNumLootItems then return end
+  local seen = {}
+  for slot = 1, GetNumLootItems() do
+    local ok, guid = pcall(GetLootSourceInfo, slot)
+    if ok and type(guid) == "string" and guid:match("^Creature") and not looted[guid] and not seen[guid] then
+      seen[guid] = true
+      looted[guid] = now()
+      if unmatched > 0 and now() - unmatchedAt <= MATCH_WINDOW then
+        unmatched = unmatched - 1
+      else
+        S.kills = S.kills + 1
+      end
     end
   end
 end
 
-local function pruneTags()
+local function pruneLooted()
   local t = now()
-  for g, at in pairs(tagged) do
-    if t - at > TAG_KEEP then tagged[g] = nil end
+  for g, at in pairs(looted) do
+    if t - at > 1800 then looted[g] = nil end
   end
 end
 
@@ -666,10 +678,11 @@ ev:SetScript("OnEvent", function(self, event, ...)
     self:RegisterEvent("PLAYER_XP_UPDATE")
     self:RegisterEvent("PLAYER_REGEN_DISABLED")
     self:RegisterEvent("PLAYER_REGEN_ENABLED")
-    self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+    self:RegisterEvent("CHAT_MSG_COMBAT_XP_GAIN")
+    self:RegisterEvent("LOOT_READY")
     self:RegisterEvent("ZONE_CHANGED_NEW_AREA")
     self:RegisterEvent("CHAT_MSG_SYSTEM")
-    C_Timer.NewTicker(60, pruneTags)
+    C_Timer.NewTicker(60, pruneLooted)
     if db.shown then show(true) end
 
   elseif event == "PLAYER_ENTERING_WORLD" then
@@ -686,8 +699,12 @@ ev:SetScript("OnEvent", function(self, event, ...)
     end
     cdb.logoutAt = now()
 
-  elseif event == "COMBAT_LOG_EVENT_UNFILTERED" then
-    onCombatLog()
+  elseif event == "CHAT_MSG_COMBAT_XP_GAIN" then
+    onXPKill((...))
+    refresh()
+
+  elseif event == "LOOT_READY" then
+    onLootReady()
 
   elseif event == "CHAT_MSG_LOOT" then
     if paused() then return end

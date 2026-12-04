@@ -14,6 +14,9 @@ last pull, time to level, and how many instances you've entered this hour and to
 - Without Goldwright, or when the vendor pays more, the **vendor price** is used.
 - Grey and soulbound items always count at vendor price.
 
+Mobs killed counts kills that give you XP, plus corpses you loot (so grey mobs count once you loot them).
+The combat log is closed to add-ons on WoW Forever, so a grey mob you kill and leave unlooted isn't counted.
+
 No Auctionator needed. FarmLedger only reads Goldwright's data and never changes it.
 
 Hover over **Items looted** or **Loot value** to see the session's loot, what each stack is worth and
