@@ -10,7 +10,7 @@ last pull, time to level, and how many instances you've entered this hour and to
 
 - With **Goldwright** installed, loot is priced from Goldwright's auction house data
   (its recent market price for your faction's house). If Goldwright has no market price but you've
-  sold the item yourself, your own average sale price is used.
+  sold the item yourself on the realm type you are playing, your own average sale price is used.
 - Without Goldwright, or when the vendor pays more, the **vendor price** is used.
 - Grey and soulbound items always count at vendor price.
 
