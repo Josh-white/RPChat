@@ -134,8 +134,15 @@ local function buildSales()
   local d = GoldwrightDB and GoldwrightDB.ledger
   if not d then return end
   local cutoff = now() - 60 * 86400
+  -- only sales from the realm you're on (Goldwright tags each with its house, e.g. "US_Roleplay:H")
+  local hk
+  if GW and GW.LedgerHouseKey then
+    local ok, k = pcall(GW.LedgerHouseKey)
+    hk = ok and k or nil
+  end
   local sum, qty = {}, {}
-  local function add(item, t, q, m, cut)
+  local function add(item, t, q, m, cut, ehk)
+    if hk and ehk ~= hk then return end
     if not (item and t and t >= cutoff and q and q > 0 and m) then return end
     local name = item:gsub(" %(%d+%)$", ""):lower()
     sum[name] = (sum[name] or 0) + (m - (cut or 0))
@@ -143,12 +150,13 @@ local function buildSales()
   end
   if d.events then
     for _, e in ipairs(d.events) do
-      if e.kind == "sold" then add(e.item, e.t, e.qty, e.money, e.cut) end
+      if e.kind == "sold" then add(e.item, e.t, e.qty, e.money, e.cut, e.hk) end
     end
   else
     for _, line in ipairs(d.packed or {}) do
-      local code, t, q, m, cut, item = line:match("^(%a)%^(%d+)%^(%d+)%^(%d+)%^(%d+)%^[AHN]?%^[^%^]*%^([^%^]+)")
-      if code and code:lower() == "s" then add(item, tonumber(t), tonumber(q), tonumber(m), tonumber(cut)) end
+      local code, t, q, m, cut, item, ehk =
+        line:match("^(%a)%^(%d+)%^(%d+)%^(%d+)%^(%d+)%^[AHN]?%^[^%^]*%^([^%^]+)%^?([^%^]*)")
+      if code and code:lower() == "s" then add(item, tonumber(t), tonumber(q), tonumber(m), tonumber(cut), ehk) end
     end
   end
   for name, s in pairs(sum) do mySales[name] = s / qty[name] end
