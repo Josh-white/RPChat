@@ -1556,6 +1556,14 @@ for _, name in ipairs({ "gnome", "human", "dwarf", "nightelf", "skyborne" }) do
   setPhrases(name, list)
 end
 
+-- v0.30: from the 2026-12-07 capture
+setPhrase("human", "that sucks", { "that is ill fortune", "that is a sorry business" })
+setPhrases("skyborne", { { "im sorry", "my apologies," }, { "i'm sorry", "my apologies," } })
+for name, go in pairs({ gnome = "go adventuring", human = "go adventuring", dwarf = "go adventurin'",
+  nightelf = "go wandering", skyborne = "go adventuring" }) do
+  setPhrases(name, { { "and quest", "and " .. go }, { "go quest in", go .. " in" } })
+end
+
 local ALIAS = { medieval = "human", knight = "human", nelf = "nightelf", elf = "nightelf",
                 kaldorei = "nightelf", nightelves = "nightelf", dwarves = "dwarf", gnomes = "gnome",
                 humans = "human", sky = "skyborne" }
@@ -1925,10 +1933,18 @@ local OPENERS = { sry = true, srry = true, soz = true, sorry = true }
 local LEAD_COMMA = { yeah = true, yea = true, yep = true, yup = true, ya = true, ty = true, thx = true,
   yes = true }
 -- typos fixed before anything else, so "thansk yhall" reads like "thanks yall"
-local PRE_TYPO = { thansk = "thanks", thnaks = "thanks", tahnks = "thanks", yhall = "yall",
+local PRE_TYPO = { lmafo = "lmao", darnk = "drank", somehwere = "somewhere", fogot = "forgot",
+  diddnt = "didnt", ["youj're"] = "you're", thansk = "thanks", thnaks = "thanks", tahnks = "thanks", yhall = "yall",
   ehre = "here", lo9oking = "looking", thakn = "thank", thnak = "thank" }
 -- "u died bro?" -> "You fell, comrade?"
-local ADDRESS_END = { bro = true, bruh = true, dude = true, buddy = true, mate = true, homie = true }
+local ADDRESS_END = { bro = true, bruh = true, dude = true, buddy = true, mate = true, homie = true,
+  friend = true, yall = true, ["y'all"] = true }
+-- "grp up for this dude" is about the dude, not to him
+local ADDRESS_DET = { this = true, that = true, the = true, a = true, an = true, some = true, my = true,
+  your = true, his = true, her = true, our = true, their = true, one = true, ["my"] = true, every = true }
+-- "thanks for the grp yall" -> "..., friends"; "see yall" stays
+local YALL_AFTER = { group = true, grp = true, help = true, run = true, carry = true, heals = true,
+  invite = true, tonight = true, today = true, fun = true, again = true }
 local NO_LEAD_COMMA_NEXT = { ["for"] = true, so = true, all = true, everyone = true, guys = true,
   yall = true, again = true, much = true, very = true, sir = true, please = true, sure = true }
 -- a line that starts with one of these is a question, even without the "?"
@@ -2018,13 +2034,14 @@ local PLACES = { "great forge", "booty bay", "loch modan", "dun modr", "dun moro
   "uldaman", "hinterlands", "badlands", "stranglethorn", "darkshore", "ashenvale", "stonetalon",
   "teldrassil", "auberdine", "astranaar", "feralas", "tanaris", "silithus", "winterspring",
   "felwood", "azshara", "desolace", "dustwallow", "southshore", "hillsbrad", "arathi", "alterac",
-  "darkshire", "redridge", "menethil", "thelsamar" }
+  "darkshire", "redridge", "menethil", "thelsamar", "moonglade", "arugal" }
 table.sort(PLACES, function(a, b) return #a > #b end)
 -- v0.23: places people often type as two words or misspell
 local PLACE_FIX = { { "stone talan", "Stonetalon" }, { "stone talon", "Stonetalon" },
   { "stonetalan", "Stonetalon" }, { "loch modon", "Loch Modan" }, { "iron forge", "Ironforge" },
   { "storm wind", "Stormwind" }, { "wet lands", "Wetlands" }, { "dun morough", "Dun Morogh" },
-  { "dun moroh", "Dun Morogh" }, { "south shore", "Southshore" }, { "menthil harbor", "Menethil Harbor" }, { "menthil", "Menethil" },
+  { "dun moroh", "Dun Morogh" }, { "south shore", "Southshore" }, { "descolace", "Desolace" }, { "desolice", "Desolace" },
+  { "son of argul", "son of Arugal" }, { "argul", "Arugal" }, { "menthil harbor", "Menethil Harbor" }, { "menthil", "Menethil" },
   { "darnasas", "Darnassus" }, { "darnasis", "Darnassus" }, { "dead mines", "Deadmines" },
   { "thousnd needles", "Thousand Needles" }, { "darnasus", "Darnassus" }, { "stormind", "Stormwind" }, { "stromwind", "Stormwind" }, { "gnomergan", "Gnomeregan" } }
 
@@ -2037,6 +2054,7 @@ function R.Transform(text, db, chatType)
   local function hideDots(s)
     return (s:gsub("%f[%a]%a%.%a%.[%a%.]*", function(m) return (m:gsub("%.", "\004")) end))
   end
+  text = text:gsub("([Ee])ver;yone", "%1veryone")
   text = text:gsub("%f[%w']([%w']+)%f[^%w']", function(w)
     local fix = PRE_TYPO[w:lower()]
     if not fix then return nil end
@@ -2250,7 +2268,14 @@ function R.Transform(text, db, chatType)
     end
     -- "sry tank is drinking" -> "Terribly sorry, bulwark is recharging", "nope not today" -> "Negative, not today"
     if ADDRESS_END[key] and text:sub(after):find("^[%s%.!%?]*$") and text:sub(1, pos - 1):find("[%w']%s+$") then
-      rep = ", " .. rep
+      local prev = (text:sub(1, pos - 1):match("([%w']+)%s*$") or ""):lower()
+      if key == "yall" or key == "y'all" then
+        if YALL_AFTER[prev] then rep = ", friends" end
+      elseif not ADDRESS_DET[prev] then
+        rep = ", " .. rep
+      elseif key == "dude" or key == "bro" or key == "bruh" then
+        rep = "fellow"
+      end
     end
     if first and atStart and more and rep:find("[%w']$") then
       local nx = LEAD_COMMA[key] and text:sub(after):match("^%s+([%w']+)")
@@ -2292,7 +2317,9 @@ function R.Transform(text, db, chatType)
      and not text:find("|[rhtak]$") then
     local exclaim = opening == "what" and saidWhatA
     if exclaim then text = text .. "!"
-    elseif QUESTION[opening] or (QUESTION_IF_WHO[opening] and WHO[second]) or QUESTION_ALWAYS[opening]
+    elseif (QUESTION[opening] and not ((opening == "was" or opening == "were")
+        and (second == "about" or second == "just" or second == "going" or second == "gonna" or second == "trying")))
+      or (QUESTION_IF_WHO[opening] and WHO[second]) or QUESTION_ALWAYS[opening]
       or askedAnywhere
       or (QUESTION_IF_TO[opening] and WANT_NEXT[second]) then text = text .. "?"
     else text = text .. (chatType == "YELL" and "!" or ".") end
