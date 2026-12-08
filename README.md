@@ -2,7 +2,7 @@
 
 A World of Warcraft: Forever add-on that turns what you type in chat into role-play speech before it is sent.
 
-It picks a voice from your character's race when you log in: **Human** (knightly), **Dwarf** ("aye, lad"), **Night Elf** (formal and ancient), **Gnome** (tinker) or **Skyborne** ("fair winds"). Your class adds its own flavour on top. Horde characters use the Human voice for now.
+It picks a voice from your character's race when you log in: **Human** (knightly), **Dwarf** ("aye, lad"), **Night Elf** (formal and ancient), **Gnome** (tinker) or **Skyborne** ("fair winds") on the Alliance side, and **Orc** ("Lok'tar", "zug zug"), **Troll** ("hey mon", "by da loa"), **Tauren** ("walk with the Earth Mother"), **Forsaken** ("by the Dark Lady") or **Windshaper** (Horde Skyborne, "fair winds") on the Horde side. Your class adds its own flavour on top. Horde cities and short forms work too: "hearth to og" becomes "hearth to Orgrimmar", and UC, TB and XR become Undercity, Thunder Bluff and the Crossroads.
 
 | You type | Others see |
 |---|---|
@@ -36,7 +36,7 @@ Download the newest [RPChat.zip](https://github.com/Josh-white/RPChat/raw/main/R
 
 - `/rp` turns it on or off. `/rp status` shows your voice, class and channels.
 - `/rp test <text>` previews a line without sending it.
-- `/rp style` lists the voices. `/rp style dwarf` (or human, nightelf, gnome, skyborne) uses that voice on this character. `/rp style auto` goes back to your race's voice.
+- `/rp style` lists the voices. `/rp style dwarf` (or human, nightelf, gnome, skyborne, orc, troll, tauren, undead, windshaper) uses that voice on this character. `/rp style auto` goes back to your race's voice.
 - `/rp channel <name>` toggles a channel: say, yell, emote, party, instance, raid, guild, officer, whisper or channel. Say, yell, party and instance are on at first.
 - `/rp camp`, `/rp silly` and `/rp party` say a random in-character line in your voice: campfire talk, a joke, or group talk. Party talk goes to your group automatically (party, raid or dungeon chat); the others go to /say. Add a channel to send one elsewhere, like `/rp silly party` or `/rp camp yell`. Camp lines are sometimes about your class. Tip: put them in macros on your bar.
 - `/rp banter` picks from any of the three, and `/rp banter class` always gives a line for your class.

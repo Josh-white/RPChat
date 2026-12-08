@@ -717,6 +717,187 @@ STYLES.gnome = {
 }
 
 ---------------------------------------------------------------------------
+-- v0.31: Horde voices. Picked from your race like the Alliance ones.
+-- Each builds on Human for anything it does not say itself; every "by the Light"
+-- it would borrow is turned into its own oath further down.
+---------------------------------------------------------------------------
+do
+local O_OK = { "zug zug", "it is done", "as you say" }
+local O_YES = { "aye", "it is so", "yes, blood" }
+local O_NO = { "no", "never", "I think not" }
+local O_WOW = { "by my ancestors", "spirits!", "Lok'tar", "blood and thunder" }
+local O_LAUGH = { "*laughs*", "*barks a laugh*", "*grins, showing tusks*", "*laughs heartily*" }
+local O_THANKS = { "my thanks", "you have my respect", "strength and honor", "thank you, blood" }
+local O_HI = { "Lok'tar", "throm-ka", "well met" }
+local O_BYE = { "strength and honor", "lok'tar ogar", "may your blades never dull" }
+local O_GRATS = { "well fought", "strength and honor", "a worthy deed" }
+local O_FRIEND = { "blood", "friend", "comrade" }
+local O_FRIENDS = { "brothers and sisters", "friends", "comrades" }
+
+STYLES.orc = {
+  label = "Orc: Lok'tar, zug zug, strength and honor",
+  base = "human",
+  flair = { "*grunts*", "*cracks knuckles*", "*thumps a fist against their chest*", "*bares tusks in a grin*" },
+  words = {
+    k = O_OK, ok = O_OK, okay = O_OK, kk = O_OK, alright = O_OK, aight = O_OK,
+    yes = O_YES, yeah = { "aye", "it is so" }, ya = O_YES, yea = O_YES, yep = "aye", yup = "aye",
+    no = O_NO, nope = O_NO, nah = O_NO,
+    wow = O_WOW, omg = O_WOW, woah = O_WOW, whoa = O_WOW,
+    wtf = { "what madness is this", "by my ancestors, what" },
+    lol = O_LAUGH, lmao = O_LAUGH, rofl = O_LAUGH, haha = O_LAUGH, hahaha = O_LAUGH,
+    hehe = O_LAUGH, lul = O_LAUGH, xd = O_LAUGH,
+    thx = O_THANKS, ty = O_THANKS, thanks = O_THANKS, thnx = O_THANKS,
+    hi = O_HI, hello = O_HI, hey = { "Lok'tar", "throm-ka" }, yo = { "Lok'tar", "throm-ka" },
+    bye = O_BYE, cya = O_BYE, bb = O_BYE, ttyl = O_BYE,
+    gz = O_GRATS, grats = O_GRATS, gratz = O_GRATS, congrats = O_GRATS, gj = O_GRATS, wp = O_GRATS,
+    guys = O_FRIENDS, friends = O_FRIENDS, dude = O_FRIEND, bro = O_FRIEND, buddy = O_FRIEND,
+    mate = O_FRIEND, friend = O_FRIEND, noob = "whelp", noobs = "whelps",
+    nice = { "good", "strong work", "well struck" }, awesome = { "mighty", "glorious" },
+    fast = "swift", quick = "swift", tired = "weary", brb = { "I return soon", "a moment, blood" },
+    gtg = "I must go", g2g = "I must go", boss = { "their warchief", "the big one" },
+    ding = { "Ding! I grow stronger", "Ding! My blood runs hotter" },
+    yikes = { "spirits", "ancestors preserve us" },
+  },
+  phrases = {
+    { "good luck", "may the spirits guide you" }, { "gl", "may the spirits guide you" },
+    { "let's go", { "Lok'tar ogar", "for the Horde" } }, { "lets go", { "Lok'tar ogar", "for the Horde" } },
+    { "for the horde", "for the Horde! Lok'tar ogar" },
+    { "i'm dead", "I have fallen. Remember me well" }, { "im dead", "I have fallen. Remember me well" },
+    { "good night", "rest well, blood" }, { "oh my god", "by my ancestors" },
+    { "holy crap", "blood and thunder" }, { "what the heck", "what madness is this" },
+  },
+}
+
+local T_OK = { "ya, mon", "no worries, mon", "sure ting" }
+local T_YES = { "ya, mon", "dat be right", "yes, mon" }
+local T_NO = { "nah, mon", "no way, mon" }
+local T_WOW = { "by da loa", "whoa, mon", "spirits be praised" }
+local T_LAUGH = { "*cackles*", "*laughs, tusks waggling*", "*snickers*", "*laughs*" }
+local T_THANKS = { "tanks, mon", "you be good to me, mon", "much tanks" }
+local T_HI = { "hey, mon", "greetings, mon", "how you doin', mon" }
+local T_BYE = { "stay away from da voodoo", "walk good, mon", "later, mon" }
+local T_GRATS = { "nice one, mon", "da loa be proud", "well done, mon" }
+
+STYLES.troll = {
+  label = "Troll: hey mon, by da loa, stay away from da voodoo",
+  base = "human",
+  flair = { "*waggles tusks*", "*hums a low chant*", "*cracks a toothy grin*", "*shakes a little bone charm*" },
+  words = {
+    k = T_OK, ok = T_OK, okay = T_OK, kk = T_OK, alright = T_OK, aight = T_OK,
+    yes = T_YES, yeah = T_YES, ya = T_YES, yea = T_YES, yep = "ya, mon", yup = "ya, mon",
+    no = T_NO, nope = T_NO, nah = T_NO,
+    wow = T_WOW, omg = T_WOW, woah = T_WOW, whoa = T_WOW,
+    wtf = { "what be dis madness", "by da loa, what" },
+    lol = T_LAUGH, lmao = T_LAUGH, rofl = T_LAUGH, haha = T_LAUGH, hahaha = T_LAUGH,
+    hehe = T_LAUGH, lul = T_LAUGH, xd = T_LAUGH,
+    thx = T_THANKS, ty = T_THANKS, thanks = T_THANKS, thnx = T_THANKS,
+    hi = T_HI, hello = T_HI, hey = "hey, mon", yo = "hey, mon",
+    bye = T_BYE, cya = T_BYE, bb = T_BYE, ttyl = T_BYE,
+    gz = T_GRATS, grats = T_GRATS, gratz = T_GRATS, congrats = T_GRATS, gj = T_GRATS, wp = T_GRATS,
+    guys = { "everybody", "friends" }, friends = "friends", dude = "mon", bro = "mon", buddy = "mon", mate = "mon", friend = "mon",
+    noob = "little one", noobs = "little ones", nice = { "nice, mon", "dat be good" },
+    tired = "worn out", brb = { "be right back, mon", "one moment, mon" },
+    gtg = "I gotta go, mon", g2g = "I gotta go, mon", yikes = "by da loa",
+    ding = { "Ding! Da loa smile on me", "Ding! Stronger now, mon" },
+  },
+  phrases = {
+    { "good luck", "da loa watch over you" }, { "gl", "da loa watch over you" },
+    { "let's go", { "let's go, mon", "time to move, mon" } }, { "lets go", { "let's go, mon", "time to move, mon" } },
+    { "for the horde", "for da Horde" },
+    { "i'm dead", "da spirits got me, mon" }, { "im dead", "da spirits got me, mon" },
+    { "good night", "sleep easy, mon" }, { "oh my god", "by da loa" },
+    { "holy crap", "by da loa" }, { "what the heck", "what be dis" },
+    { "no problem", "no worries, mon" }, { "no worries", "no worries, mon" },
+    { "hey guys", "hey, everybody" }, { "hi guys", "hey, everybody" }, { "hello guys", "hey, everybody" },
+    { "hey everyone", "hey, everybody" }, { "hey all", "hey, everybody" },
+  },
+}
+
+local TA_OK = { "it is so", "as you say", "very well" }
+local TA_YES = { "it is so", "yes, friend", "indeed" }
+local TA_NO = { "no", "I think not", "the earth says no" }
+local TA_WOW = { "by the Earth Mother", "Earth Mother!", "by An'she" }
+local TA_LAUGH = { "*chuckles deeply*", "*rumbles with laughter*", "*snorts*", "*laughs*" }
+local TA_THANKS = { "my thanks", "the Earth Mother smiles on you", "I am grateful" }
+local TA_HI = { "greetings, friend", "well met", "walk with the Earth Mother" }
+local TA_BYE = { "walk with the Earth Mother", "may the winds guide you", "until the next sunrise" }
+local TA_GRATS = { "well done", "the Earth Mother is proud", "a fine deed" }
+
+STYLES.tauren = {
+  label = "Tauren: walk with the Earth Mother, well met, it is so",
+  base = "human",
+  flair = { "*flicks an ear*", "*stamps a hoof*", "*nods slowly*", "*breathes out a long, calm snort*" },
+  words = {
+    k = TA_OK, ok = TA_OK, okay = TA_OK, kk = TA_OK, alright = TA_OK, aight = TA_OK,
+    yes = TA_YES, yeah = TA_YES, ya = TA_YES, yea = TA_YES, yep = "it is so", yup = "it is so",
+    no = TA_NO, nope = TA_NO, nah = TA_NO,
+    wow = TA_WOW, omg = TA_WOW, woah = TA_WOW, whoa = TA_WOW,
+    wtf = { "what madness is this", "Earth Mother, what" },
+    lol = TA_LAUGH, lmao = TA_LAUGH, rofl = TA_LAUGH, haha = TA_LAUGH, hahaha = TA_LAUGH,
+    hehe = TA_LAUGH, lul = TA_LAUGH, xd = TA_LAUGH,
+    thx = TA_THANKS, ty = TA_THANKS, thanks = TA_THANKS, thnx = TA_THANKS,
+    hi = TA_HI, hello = TA_HI, hey = "greetings", yo = "greetings",
+    bye = TA_BYE, cya = TA_BYE, bb = TA_BYE, ttyl = TA_BYE,
+    gz = TA_GRATS, grats = TA_GRATS, gratz = TA_GRATS, congrats = TA_GRATS, gj = TA_GRATS, wp = TA_GRATS,
+    noob = "calf", noobs = "calves", tired = "weary", fast = "swift", quick = "swift",
+    brb = { "I will return shortly", "a moment, friends" }, gtg = "I must go", g2g = "I must go",
+    yikes = "Earth Mother preserve us",
+    ding = { "Ding! I grow stronger", "Ding! The Earth Mother lends me strength" },
+  },
+  phrases = {
+    { "good luck", "may the Earth Mother watch over you" }, { "gl", "may the Earth Mother watch over you" },
+    { "let's go", { "let us go", "onward, friends" } }, { "lets go", { "let us go", "onward, friends" } },
+    { "for the horde", "for the Horde" },
+    { "i'm dead", "I return to the earth" }, { "im dead", "I return to the earth" },
+    { "good night", "may Mu'sha watch over your rest" }, { "oh my god", "by the Earth Mother" },
+    { "holy crap", "Earth Mother preserve us" }, { "what the heck", "what madness is this" },
+  },
+}
+
+local U_OK = { "fine", "if I must", "as you wish" }
+local U_YES = { "yes", "indeed", "naturally" }
+local U_NO = { "no", "I think not", "not a chance" }
+local U_WOW = { "by the Dark Lady", "how deliciously grim", "well, well" }
+local U_LAUGH = { "*cackles*", "*rasps a laugh*", "*grins with too many teeth*", "*chuckles darkly*" }
+local U_THANKS = { "my thanks", "how kind", "I owe you one, living or not" }
+local U_HI = { "greetings", "well met", "hello, fleshling" }
+local U_BYE = { "the Dark Lady watch over you", "try not to die", "farewell" }
+local U_GRATS = { "well done", "victory for the Forsaken", "not bad at all" }
+
+STYLES.undead = {
+  label = "Forsaken: by the Dark Lady, how deliciously grim",
+  base = "human",
+  flair = { "*jaw clicks*", "*adjusts a loose finger*", "*rasps*", "*brushes off some grave dirt*" },
+  words = {
+    k = U_OK, ok = U_OK, okay = U_OK, kk = U_OK, alright = U_OK, aight = U_OK,
+    yes = U_YES, yeah = U_YES, ya = U_YES, yea = U_YES, yep = "yes", yup = "yes",
+    no = U_NO, nope = U_NO, nah = U_NO,
+    wow = U_WOW, omg = U_WOW, woah = U_WOW, whoa = U_WOW,
+    wtf = { "what fresh horror is this", "by the Dark Lady, what" },
+    lol = U_LAUGH, lmao = U_LAUGH, rofl = U_LAUGH, haha = U_LAUGH, hahaha = U_LAUGH,
+    hehe = U_LAUGH, lul = U_LAUGH, xd = U_LAUGH,
+    thx = U_THANKS, ty = U_THANKS, thanks = U_THANKS, thnx = U_THANKS,
+    hi = U_HI, hello = U_HI, hey = "greetings", yo = "greetings",
+    bye = U_BYE, cya = U_BYE, bb = U_BYE, ttyl = U_BYE,
+    gz = U_GRATS, grats = U_GRATS, gratz = U_GRATS, congrats = U_GRATS, gj = U_GRATS, wp = U_GRATS,
+    noob = "fresh corpse", noobs = "fresh corpses", tired = "weary",
+    hungry = "peckish, in a grim sort of way", dead = "dead again", died = "died again",
+    brb = { "back shortly", "a moment, I've dropped an arm" }, gtg = "I must go", g2g = "I must go",
+    yikes = "by the Dark Lady",
+    ding = { "Ding! Death suits me", "Ding! Still dead, but stronger" },
+  },
+  phrases = {
+    { "good luck", "the Dark Lady watch over you" }, { "gl", "the Dark Lady watch over you" },
+    { "let's go", { "onward, for the Dark Lady", "let us be off" } }, { "lets go", { "onward, for the Dark Lady", "let us be off" } },
+    { "for the horde", "for the Horde, and the Dark Lady" },
+    { "i'm dead", "dead again. How novel" }, { "im dead", "dead again. How novel" },
+    { "good night", "rest well. Some of us don't need to" }, { "oh my god", "by the Dark Lady" },
+    { "holy crap", "by the Dark Lady" }, { "what the heck", "what fresh horror is this" },
+  },
+}
+end
+
+---------------------------------------------------------------------------
 -- More words (v0.9): extra shorthand, questing, dungeon and group talk.
 -- Added only where a style does not already have that word or phrase.
 ---------------------------------------------------------------------------
@@ -1566,14 +1747,18 @@ end
 
 local ALIAS = { medieval = "human", knight = "human", nelf = "nightelf", elf = "nightelf",
                 kaldorei = "nightelf", nightelves = "nightelf", dwarves = "dwarf", gnomes = "gnome",
-                humans = "human", sky = "skyborne" }
-local STYLE_ORDER = { "human", "dwarf", "nightelf", "gnome", "skyborne" }
+                humans = "human", sky = "skyborne", orcs = "orc", trolls = "troll", taurens = "tauren",
+                forsaken = "undead", scourge = "undead", windshaper = "windshaper",
+                windshapers = "windshaper", hordeskyborne = "windshaper" }
+local STYLE_ORDER = { "human", "dwarf", "nightelf", "gnome", "skyborne", "orc", "troll", "tauren", "undead",
+  "windshaper" }
 
 -- UnitRace("player") gives a race token like "NightElf"; this picks the voice.
 -- Races without their own voice use the closest one, or Human.
--- WoW: Forever's Alliance races; Horde characters use Human for now.
+-- WoW: Forever's races. Skyborne on the Horde side are Windshapers and get their own voice.
 local RACE_STYLE = {
   Human = "human", Dwarf = "dwarf", NightElf = "nightelf", Gnome = "gnome",
+  Orc = "orc", Troll = "troll", Tauren = "tauren", Scourge = "undead", Undead = "undead",
 }
 
 -- A style with `base` borrows every word and phrase it does not define itself.
@@ -1590,6 +1775,45 @@ for _, st in pairs(STYLES) do
     end
     st.flair = st.flair or base.flair
   end
+end
+
+-- v0.31: the Horde voices borrow from Human, so every "by the Light" they borrowed
+-- becomes their own oath. Horde Skyborne (Windshapers) get the Skyborne voice
+-- the same way.
+do
+local OATHS = {
+  orc = { "by my ancestors", "Ancestors preserve us", "the ancestors' name", "the spirits" },
+  troll = { "by da loa", "Loa preserve us", "da loa's name", "da loa" },
+  tauren = { "by the Earth Mother", "Earth Mother preserve us", "the Earth Mother's name", "the Earth Mother" },
+  undead = { "by the Dark Lady", "Dark Lady preserve us", "the Dark Lady's name", "the Dark Lady" },
+  windshaper = { "by sky and star", "Storms preserve us", "the storm's name", "the sky" },
+}
+local function swapLight(v, o)
+  if type(v) == "string" then
+    v = v:gsub("[Bb]y the Light", o[1]):gsub("Light preserve us", o[2]):gsub("the Light's name", o[3])
+      :gsub("the Light", o[4]):gsub("%f[%a]Light%f[%A]", o[4])
+    return v
+  elseif type(v) == "table" then
+    local out = {}
+    for i, x in ipairs(v) do out[i] = swapLight(x, o) end
+    return out
+  end
+  return v
+end
+do
+  local sky = STYLES.skyborne
+  local ws = { label = "Windshaper (Horde Skyborne): fair winds, by sky and star", base = "human",
+    flair = sky.flair, words = {}, phrases = {} }
+  for k, v in pairs(sky.words) do ws.words[k] = v end
+  for _, p in ipairs(sky.phrases) do ws.phrases[#ws.phrases + 1] = { p[1], p[2] } end
+  STYLES.windshaper = ws
+end
+for name, o in pairs(OATHS) do
+  local st = STYLES[name]
+  for k, v in pairs(st.words) do st.words[k] = swapLight(v, o) end
+  for i, p in ipairs(st.phrases) do st.phrases[i] = { p[1], swapLight(p[2], o) } end
+  st.flair = swapLight(st.flair, o)
+end
 end
 
 -- Longer phrases first, so "thank you so much" wins over "thank you"
@@ -1615,10 +1839,12 @@ local function raceStyle()
   if not ok or not token then return nil, nil end
   -- Skyborne appear on both factions; match the token loosely in case it is
   -- something like "SkyborneHighOrder"
-  if token:lower():find("skyborne") or (localized and localized:lower():find("skyborne")) then
-    return "skyborne", localized
+  local horde = UnitFactionGroup and select(1, UnitFactionGroup("player")) == "Horde"
+  if token:lower():find("skyborne") or (localized and localized:lower():find("skyborne"))
+     or token:lower():find("windshaper") then
+    return horde and "windshaper" or "skyborne", localized
   end
-  return RACE_STYLE[token] or "human", localized
+  return RACE_STYLE[token] or (horde and "orc" or "human"), localized
 end
 
 ---------------------------------------------------------------------------
@@ -1925,7 +2151,7 @@ local PLACE_BEFORE = { the = true, to = true, at = true, on = true, ["in"] = tru
 -- v0.19: "nice" before a noun is an adjective, not an exclamation
 local NICE_ADJ = { nice = true }
 local NICE_ADJ_BY_STYLE = { human = "fine", gnome = "splendid", dwarf = "braw", nightelf = "graceful",
-  skyborne = "lovely" }
+  skyborne = "lovely", windshaper = "lovely", orc = "strong", troll = "nice", tauren = "fine", undead = "fine" }
 local NOT_NOUN = { to = true, as = true, of = true, but = true, ["if"] = true,
   when = true, now = true, though = true, too = true, guys = true, everyone = true, all = true, man = true }
 local OPENERS = { sry = true, srry = true, soz = true, sorry = true }
@@ -1968,7 +2194,13 @@ local CAPS_PLACE = { IF = "Ironforge", SW = "Stormwind", BB = "Booty Bay", SFK =
   RFC = "Ragefire Chasm", WC = "Wailing Caverns", BFD = "Blackfathom Deeps", SM = "Scarlet Monastery",
   STV = "Stranglethorn Vale", RFK = "Razorfen Kraul", RFD = "Razorfen Downs", ZF = "Zul'Farrak",
   BRD = "Blackrock Depths", UBRS = "Upper Blackrock Spire", LBRS = "Lower Blackrock Spire",
-  ST = "the Sunken Temple", ULD = "Uldaman", GNOMER = "Gnomeregan" }
+  ST = "the Sunken Temple", ULD = "Uldaman", GNOMER = "Gnomeregan",
+  -- v0.31: Horde cities
+  OG = "Orgrimmar", ORG = "Orgrimmar", ORGRI = "Orgrimmar", UC = "Undercity", TB = "Thunder Bluff",
+  XR = "the Crossroads", XROADS = "the Crossroads" }
+-- v0.31: "hearth to og", "back in uc", or "tb" on its own, typed in lower case
+local HORDE_SHORT = { og = "Orgrimmar", org = "Orgrimmar", uc = "Undercity", tb = "Thunder Bluff",
+  xr = "the Crossroads", xroads = "the Crossroads" }
 -- v0.25: oaths only swap when said as an oath ("Damn!", "oh shit", "damn it all")
 local CURSE_WORD = { damn = true, shit = true, crap = true, dang = true, darn = true, dammit = true }
 local CURSE_LEAD = { oh = true, well = true, aw = true, aww = true, ah = true, ugh = true, man = true, holy = true }
@@ -2000,7 +2232,8 @@ local NOUN_BEFORE = { my = true, your = true, his = true, her = true, our = true
 local ADJ_CURSE = { damn = true, dang = true, darn = true }
 local ARTICLE = {}
 local CURSE_ADJ = { human = "cursed", gnome = "blasted", dwarf = "blasted", nightelf = "wretched",
-  skyborne = "blasted" }
+  skyborne = "blasted", windshaper = "blasted", orc = "cursed", troll = "cursed", tauren = "cursed",
+  undead = "wretched" }
 local QUESTION_IF_TO = { care = true, want = true, wanna = true }
 local QUESTION_ALWAYS = { anyone = true, anybody = true }
 local WANT_NEXT = { to = true, some = true, any = true, a = true, an = true, me = true, this = true, that = true }
@@ -2034,10 +2267,21 @@ local PLACES = { "great forge", "booty bay", "loch modan", "dun modr", "dun moro
   "uldaman", "hinterlands", "badlands", "stranglethorn", "darkshore", "ashenvale", "stonetalon",
   "teldrassil", "auberdine", "astranaar", "feralas", "tanaris", "silithus", "winterspring",
   "felwood", "azshara", "desolace", "dustwallow", "southshore", "hillsbrad", "arathi", "alterac",
-  "darkshire", "redridge", "menethil", "thelsamar", "moonglade", "arugal" }
+  "darkshire", "redridge", "menethil", "thelsamar", "moonglade", "arugal",
+  -- v0.31: Horde places
+  "orgrimmar", "thunder bluff", "undercity", "crossroads", "durotar", "mulgore", "tirisfal glades",
+  "tirisfal", "silverpine forest", "silverpine", "barrens", "razor hill", "sen'jin village", "echo isles",
+  "tarren mill", "camp taurajo", "grom'gol", "kargath", "bloodhoof village", "hammerfall",
+  "splintertree post", "zoram'gar", "freewind post", "sun rock retreat", "the sepulcher", "stonard",
+  "gadgetzan", "everlook", "valley of strength", "valley of spirits", "valley of honor",
+  "valley of wisdom", "brill", "nagrand", "darkspear" }
 table.sort(PLACES, function(a, b) return #a > #b end)
 -- v0.23: places people often type as two words or misspell
-local PLACE_FIX = { { "stone talan", "Stonetalon" }, { "stone talon", "Stonetalon" },
+local PLACE_FIX = { { "orgrimar", "Orgrimmar" }, { "ogrimmar", "Orgrimmar" }, { "ogrimar", "Orgrimmar" },
+  { "orgrimmmar", "Orgrimmar" }, { "thunderbluff", "Thunder Bluff" }, { "thunder bluf", "Thunder Bluff" },
+  { "under city", "Undercity" }, { "cross roads", "Crossroads" }, { "durotaur", "Durotar" },
+  { "mulgor", "Mulgore" }, { "tirisfall", "Tirisfal" }, { "silver pine", "Silverpine" },
+  { "stone talan", "Stonetalon" }, { "stone talon", "Stonetalon" },
   { "stonetalan", "Stonetalon" }, { "loch modon", "Loch Modan" }, { "iron forge", "Ironforge" },
   { "storm wind", "Stormwind" }, { "wet lands", "Wetlands" }, { "dun morough", "Dun Morogh" },
   { "dun moroh", "Dun Morogh" }, { "south shore", "Southshore" }, { "descolace", "Desolace" }, { "desolice", "Desolace" },
@@ -2091,6 +2335,20 @@ function R.Transform(text, db, chatType)
       return w:lower()
     end)
     if opening ~= "" then opening = opening:lower() end
+  end
+  -- v0.31: lower-case Horde city short forms after "to", "in" and friends, or on their own
+  do
+    local whole = text:match("^%s*([%a]+)%s*[%.!%?]*%s*$")
+    if whole and HORDE_SHORT[whole:lower()] then
+      text = text:gsub("[%a]+", function(w) return stash(HORDE_SHORT[w:lower()]) end, 1)
+    else
+      text = text:gsub("()%f[%a]([%a]+)%f[^%w']", function(pos, w)
+        local full = HORDE_SHORT[w] -- lower case only; capitals go through CAPS_PLACE below
+        if not full then return nil end
+        local prev = text:sub(1, pos - 1):match("([%a']+)%s+$")
+        if prev and PLACE_BEFORE[prev:lower()] then return stash(full) end
+      end)
+    end
   end
   -- v0.28: "you guys on DC?" means Discord; "go to Darn" is Darnassus; "off the damn" is the dam
   text = text:gsub("(%f[%a][OoIi]n%s+)[Dd][Cc]%f[^%w']", "%1discord")
@@ -2446,6 +2704,46 @@ end
 -- Lines starting with * are sent as an emote when the channel is say.
 ---------------------------------------------------------------------------
 local BANTER = {
+  orc = {
+    "A good fire, a full belly, and sharp steel. What more does an orc need?",
+    "*sharpens an axe with slow, steady strokes*",
+    "My father told stories of Nagrand by firelight. I tell them now, so they are not forgotten.",
+    "Rest, blood. Tomorrow we fight, and we fight well.",
+    "The spirits are quiet tonight. That is good. Or very bad.",
+    "Strength and honor. Even around a campfire.",
+    "*tosses a bone to nobody in particular*",
+    "In Durotar, the sun cooks you. Here, the rain drowns you. I prefer the sun.",
+  },
+  troll = {
+    "Pull up a log, mon. Da fire be warm and da company be better.",
+    "*hums an old Darkspear chant*",
+    "Da Echo Isles got better sunsets than dis, but I ain't complainin'.",
+    "Ya hear dat? Nah, just da wind, mon. Probably.",
+    "Stay away from da voodoo. Unless it be my voodoo. Den we talk.",
+    "*shakes a little bone charm over the fire for luck*",
+    "Da loa be watchin'. Best be on your good behavior, mon.",
+    "A full belly an' a quiet night. Dat be da good life.",
+  },
+  tauren = {
+    "The Earth Mother gives us this fire. Let us be thankful.",
+    "*settles down slowly, the ground creaking a little*",
+    "On the plains of Mulgore, the stars go on forever. These are almost as bright.",
+    "Rest well, friends. The land will hold us tonight.",
+    "My grandmother said every hill has a story. This one is mostly rocks.",
+    "*hums a low, rumbling song to the fire*",
+    "Thunder Bluff is far, but a good fire feels like home anywhere.",
+    "Walk gently tomorrow. The earth remembers.",
+  },
+  undead = {
+    "Fire. Lovely. Just keep it away from me, if you please.",
+    "*holds bony hands near the flames out of old habit*",
+    "I don't sleep, so I'll take watch. I'll take every watch, actually.",
+    "Undercity is cozy this time of year. Damp, dark, quiet. Perfect.",
+    "Food? No, thank you. I'll just watch you all chew.",
+    "The Dark Lady watches over us. Mostly over me, I'd like to think.",
+    "*pops a shoulder back into place*",
+    "Death was the best thing that ever happened to my complexion.",
+  },
   gnome = {
     "Did anyone else hear that rattle? No? Must be my left boot again.",
     "If we had a proper steam engine, this fire would be twice as warm and half as smoky.",
@@ -2562,6 +2860,34 @@ local BANTER = {
 -- v0.16: themed banter. /rp camp uses BANTER above (plus class lines),
 -- /rp silly and /rp party use these.
 local SILLY = {
+  orc = {
+    "I once headbutted a boar for respect. The boar won. I respect it now.",
+    "Zug zug. That means 'yes'. It also means 'no'. Context matters.",
+    "*flexes, and a button flies off the armor*",
+    "They say orcs have no manners. I have many. I keep them in a sack.",
+    "My axe has a name. It's 'Axe'. We keep it simple.",
+  },
+  troll = {
+    "Why everybody runnin' from me? Oh. Da tusks. Ya, mon, dat happens.",
+    "I tried to hex a frog once. Now he follow me everywhere.",
+    "*does a little dance for no reason*",
+    "Raptors be cute. Until dey eat you. Den dey be less cute.",
+    "My hair go up dis high for aerodynamics, mon. Trust me.",
+  },
+  tauren = {
+    "Please, everyone, I am a vegetarian. Stop looking at me like that.",
+    "*accidentally knocks over three tents just by turning around*",
+    "I once stepped on a gnome. He was fine. I was very sorry.",
+    "Yes, I can see over the hill. No, I will not tell you what is there.",
+    "Moo? No. We do not say that. Please stop asking.",
+  },
+  undead = {
+    "I lost a hand in the last fight. Has anyone seen it? It was waving.",
+    "*a tooth falls out; they pocket it for later*",
+    "I'm not grumpy. My face just set like this.",
+    "Dying was easy. Finding pants that fit afterward, that was hard.",
+    "Don't mind the smell. It's mostly cologne. Mostly.",
+  },
   gnome = {
     "I've invented a device that detects danger. It's been beeping since we left town.",
     "Why did the gnome cross the road? To recalibrate the road.",
@@ -2627,6 +2953,34 @@ local SILLY = {
 }
 
 local PARTYTALK = {
+  orc = {
+    "For the Horde! Lok'tar ogar!",
+    "Stay close. I will take the hits.",
+    "Strong fight, all of you. Strength and honor.",
+    "Zug zug. Let's move.",
+    "*raises an axe in salute to the group*",
+  },
+  troll = {
+    "Let's go, mon! Da loa be with us!",
+    "Nice work, everybody. Nobody dead. Dat be a good day.",
+    "Ya, mon, I got your back.",
+    "Stay away from da voodoo. Unless we need it. Den come find me.",
+    "*grins wide and gives a thumbs up*",
+  },
+  tauren = {
+    "Walk with the Earth Mother, friends. Let us go.",
+    "Fine work, all. The ancestors are proud.",
+    "Stay behind me. I am very large.",
+    "Rest a moment if you need it. The earth is patient.",
+    "*stamps a hoof in approval*",
+  },
+  undead = {
+    "Onward, for the Dark Lady.",
+    "Good fight. Nobody died. Well, nobody new.",
+    "If I fall, don't worry. I've done it before.",
+    "Healer, my thanks. I'm still dead, but less so.",
+    "*gives a stiff, slightly creaky bow*",
+  },
   gnome = {
     "Right then, team! Tanks to the front, squishies to the back, gnomes wherever the loot is.",
     "Quick reminder: if I start glowing, that's normal. Mostly.",
@@ -2694,19 +3048,23 @@ local BANTER_CHAN = { s = "SAY", say = "SAY", p = "PARTY", party = "PARTY", y = 
   i = "INSTANCE_CHAT", instance = "INSTANCE_CHAT", g = "GUILD", guild = "GUILD", r = "RAID", raid = "RAID",
   e = "EMOTE", emote = "EMOTE" }
 
+-- Voices that share another's lines: Windshapers speak like the Skyborne.
+local THEME_FALLBACK = { windshaper = "skyborne" }
+
 -- The class lines for this voice: its own list plus the shared ones.
 local function classBanter(style)
   local cd = classData()
   if not cd then return nil end
   local pool = {}
   for _, v in ipairs(cd.banter.any or {}) do pool[#pool + 1] = v end
-  for _, v in ipairs(cd.banter[style] or {}) do pool[#pool + 1] = v end
+  for _, v in ipairs(cd.banter[style] or cd.banter[THEME_FALLBACK[style] or ""] or {}) do pool[#pool + 1] = v end
   return #pool > 0 and pool or nil
 end
 
 local THEMES = { camp = BANTER, silly = SILLY, party = PARTYTALK }
 local function themePool(set, style)
-  return set[style] or set[(STYLES[style] and STYLES[style].base) or "human"] or set.human
+  return set[style] or set[THEME_FALLBACK[style] or ""] or set[(STYLES[style] and STYLES[style].base) or "human"]
+    or set.human
 end
 
 -- Picks a line from a theme ("camp", "silly", "party", or nil for any),
@@ -2743,7 +3101,7 @@ local HELP = {
   "/rp  - toggle on or off",
   "/rp on | off | status",
   "/rp style  - show the voices; your race picks one automatically",
-  "/rp style <human|dwarf|nightelf|gnome|skyborne>  - use another voice on this character",
+  "/rp style <human|dwarf|nightelf|gnome|skyborne|orc|troll|tauren|undead|windshaper>  - use another voice",
   "/rp style auto  - go back to the voice for your race",
   "/rp channel <say|yell|emote|party|instance|raid|guild|officer|whisper|channel>  - toggle a channel",
   "/rp add <word or phrase> = <replacement>   e.g. /rp add hi = well met, friend",
