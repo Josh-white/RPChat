@@ -1,5 +1,7 @@
 # RPChat
 
+> **New home:** RPChat, FarmLedger and Coinwise now live together at **[github.com/Josh-white/WoW-Forever-Addons](https://github.com/Josh-white/WoW-Forever-Addons)**. New versions are published there; the download links on this page keep working for now.
+
 A World of Warcraft: Forever add-on that turns what you type in chat into role-play speech before it is sent.
 
 It picks a voice from your character's race when you log in: **Human** (knightly), **Dwarf** ("aye, lad"), **Night Elf** (formal and ancient), **Gnome** (tinker) or **Skyborne** ("fair winds") on the Alliance side, and **Orc** ("Lok'tar", "zug zug"), **Troll** ("hey mon", "by da loa"), **Tauren** ("walk with the Earth Mother"), **Forsaken** ("by the Dark Lady") or **Windshaper** (Horde Skyborne, "fair winds") on the Horde side. Your class adds its own flavour on top. Horde cities and short forms work too: "hearth to og" becomes "hearth to Orgrimmar", and UC, TB and XR become Undercity, Thunder Bluff and the Crossroads.

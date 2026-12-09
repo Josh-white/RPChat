@@ -1,5 +1,7 @@
 # FarmLedger
 
+> **New home:** FarmLedger now lives alongside RPChat and Coinwise at **[github.com/Josh-white/WoW-Forever-Addons](https://github.com/Josh-white/WoW-Forever-Addons)**. New versions are published there; the download links on this page keep working for now.
+
 A small farm session tracker for WoW Forever / Classic Era (Interface 16001).
 
 It keeps score while you farm: how long you've been at it, where, mobs killed, items looted and
